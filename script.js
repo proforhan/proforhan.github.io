@@ -173,7 +173,7 @@ if (projectGrid) {
 /* ===== Walmart Google Sheets auto-update ===== */
 const WALMART_SHEET_ID = "1qOdMjkWm0JccWKO6gTpHF5wDVZE3MuQj6oKXnURuKVk";
 const WALMART_SHEET_GID = "0";
-const WALMART_QUERY = "select A,K,L,N where A is not null";
+const WALMART_QUERY = "select A,L,M,O where A is not null";
 const WALMART_FALLBACK_DATA = [
   { label: "Jan 2026", walmart: 100.00, mom: null, cpi: 100.00 },
   { label: "Feb 2026", walmart: 100.00, mom: 0.00, cpi: 100.27 },
@@ -182,7 +182,10 @@ const WALMART_FALLBACK_DATA = [
   { label: "May 2026", walmart: 101.72, mom: 0.29, cpi: 102.26 },
   { label: "Jun 2026", walmart: 101.42, mom: -0.29, cpi: 101.83 },
   { label: "Jul 2026", walmart: 98.75, mom: -2.64, cpi: 101.91 },
-  { label: "Aug 2026", walmart: 101.42, mom: 2.71, cpi: null }
+  { label: "Aug 2026", walmart: 101.42, mom: 2.71, cpi: 102.31 },
+  { label: "Sep 2026", walmart: 101.42, mom: 0.00, cpi: 102.97 },
+  { label: "Oct 2026", walmart: 101.42, mom: 0.00, cpi: 103.33 },
+  { label: "Nov 2026", walmart: 110.30, mom: 8.75, cpi: null }
 ];
 
 function walmartCellText(cell) {
