@@ -518,9 +518,10 @@ function growthText(value,base){
 <p class="book-hero-meta">Palgrave Macmillan · 2026</p>
 <p class="book-hero-desc">A narrative exploration of how the COVID-19 pandemic transformed societies, economies, and institutions — and what history can teach us about future crises.</p>
 <blockquote class="book-hero-quote">
-“A terrific book that weaves history, literature, and modern analysis into a clear and compelling narrative. Drawing on voices from Camus, Vonnegut, and Marcus Aurelius, alongside vivid storytelling such as the Dr. Karikó case, it makes sense of one of the most disorienting crises of our time without losing nuance or humanity. Above all, it captures the central truths of crisis: that the vulnerable suffer most; fear erodes logic; and democracy itself is at risk. A thoughtful, heterodox work with a final line that lingers long after the last page.”
+“A terrific book that weaves history, literature, and modern analysis into a clear and compelling narrative.<span class="short-end">”</span><span id="quote-rest" hidden> Drawing on voices from Camus, Vonnegut, and Marcus Aurelius, alongside vivid storytelling such as the Dr. Karikó case, it makes sense of one of the most disorienting crises of our time without losing nuance or humanity. Above all, it captures the central truths of crisis: that the vulnerable suffer most; fear erodes logic; and democracy itself is at risk. A thoughtful, heterodox work with a final line that lingers long after the last page.”</span>
 <cite>— Robert Maranto, University of Arkansas</cite>
 </blockquote>
+<button type="button" class="btn btn-ghost" aria-expanded="false" aria-controls="quote-rest" style="margin-bottom:1rem;cursor:pointer" onclick="const expanded=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',String(!expanded));document.getElementById('quote-rest').hidden=expanded;document.querySelector('.short-end').hidden=!expanded;this.textContent=expanded?'Read full endorsement':'Show less'">Read full endorsement</button>
 <div class="book-hero-actions">
 <a class="btn btn-primary" href="https://link.springer.com/book/9783032241887" rel="noopener" target="_blank">View on Springer →</a>
 <a class="btn btn-ghost" href="https://www.amazon.com/Socioeconomic-Impact-Pandemics-COVID-19-Reshaped/dp/303224188X/" rel="noopener" target="_blank">Amazon →</a>
@@ -603,8 +604,8 @@ function growthText(value,base){
 </aside>
 <section class="section section-contact" id="contact">
 <div class="section-inner">
-<h2><span class="section-num">07</span> Contact</h2>
-<p class="contact-lede">For research collaboration, speaking, media inquiries, or applied analytics projects:</p>
+<h2><span class="section-num">07</span> Let’s connect</h2>
+<p class="contact-lede">Have a research idea, a speaking invitation, or a dataset you’re curious about? I’d love to hear from you. I’m especially interested in how AI shapes financial decisions.</p>
 <div class="contact-links">
 <a class="btn btn-primary" data-domain="gmail.com" data-user="orhanerdem" id="contact-email">orhanerdem [at] gmail.com</a>
 <a class="btn btn-ghost" href="https://www.linkedin.com/in/drorhanerdem" rel="noopener" target="_blank">LinkedIn</a>
