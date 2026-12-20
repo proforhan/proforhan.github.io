@@ -128,6 +128,24 @@
   .latest-links {grid-template-columns:1fr;gap:.35rem}
 }
 </style>
+<style>
+.showcases{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.showcase,.stock-preview{border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--card);min-width:0}
+.showcase>div,.stock-preview>div{padding:1.4rem}
+.showcase h3,.stock-preview h3{margin-top:.45rem;font-size:1.45rem}
+.mini{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--bg-alt);position:relative}
+.mini iframe{position:absolute;border:0;pointer-events:none;transform-origin:0 0;width:250%;height:250%;transform:scale(.4)}
+.mini:focus-visible{outline-offset:-4px}
+#live-data{margin-top:3.5rem}
+#live-data article{scroll-margin-top:6rem}
+#live-data .tracker-copy{min-width:0}
+#live-data .tracker-copy p{font-size:.95rem}
+#live-data .csv{display:inline-block;margin:.8rem .6rem;font-weight:600}
+#live-data summary{cursor:pointer;font-weight:600}
+.stock-preview{display:grid;grid-template-columns:1fr 2fr;align-items:center;margin-top:2rem}
+.stock-preview svg{width:100%;max-height:180px}
+@media(max-width:760px){.showcases,.stock-preview{grid-template-columns:1fr}.mini iframe{width:333.33%;height:333.33%;transform:scale(.3)}.stock-preview svg{max-height:130px}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -142,7 +160,7 @@
 <li><a href="#books">Books</a></li>
 <li><a href="#teaching">Teaching</a></li>
 <li><a href="#media">Media</a></li>
-<li><a href="data.html">Data</a></li>
+<li><a href="#live-data">Live Data</a></li>
 <li><a href="#contact">Contact</a></li>
 <li><a class="nav-cv" href="Orhan-Erdem-CV.pdf" rel="noopener" target="_blank">CV ↓</a></li>
 </ul>
@@ -239,30 +257,42 @@
 <section class="section" id="projects">
 <div class="section-inner">
 <h2><span class="section-num">03</span> Featured Projects</h2>
-<p class="section-lede">Explore finished interactive tools, simulations, and public-facing data projects.</p>
-<div class="subscribe-card">
-<div class="subscribe-text">
-<h3>☕ Orhan's Morning Brief</h3>
-<p>A daily 7 AM briefing featuring top news, a research radar, and a chart of the day across technology, economics, finance, and medicine.</p>
+<div class="showcases">
+<article class="showcase"><a class="mini" href="fed-chair-game.html" aria-label="Open Fed Chair Game"><iframe inert tabindex="-1" aria-hidden="true" loading="lazy" title="Fed Chair Game preview" src="fed-chair-game.html"></iframe></a>
+<div><span class="eyebrow">Fed Chair Game</span><h3>Could you run the Federal Reserve?</h3><p>Set interest rates for 40 quarters. Can you bring inflation back to 2% while keeping unemployment near 4%?</p><a href="fed-chair-game.html">Play the game →</a></div></article>
+<article class="showcase"><a class="mini" href="isochronic-maps/" aria-label="Open World Isochronic Map"><iframe inert tabindex="-1" aria-hidden="true" loading="lazy" title="World Isochronic Map preview" src="isochronic-maps/"></iframe></a>
+<div><span class="eyebrow">World Isochronic Map</span><h3>How far can you travel in 24 hours?</h3><p>Choose a starting city and explore the world by travel time. Compare a day’s journey from Dallas, Istanbul or Tokyo.</p><a href="isochronic-maps/">Explore the map →</a></div></article>
 </div>
-<a class="btn btn-primary" href="mailto:orhanerdem@gmail.com?subject=Subscribe%20to%20Orhan's%20Morning%20Brief" id="subscribe-cta">Subscribe</a>
-</div>
-<div aria-label="Featured interactive projects" class="repo-grid" id="repo-grid"></div>
+<script>
+function trackerCSV(id,rows){
+  const link=document.getElementById(id);
+  const csv=rows.map(row=>row.join(',')).join('\r\n');
+  link.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  link.hidden=false;
+}
+function growthText(value,base){
+  if(!base||value==null)return 'unavailable';
+  const pct=100*(value/base-1);
+  return (pct>0?'+':'')+pct.toFixed(1)+'%';
+}
+</script>
+<section id="live-data" aria-labelledby="ld-title"><h2 id="ld-title">Live Data</h2>
+<p>Track grocery prices in Irving and home values across North Texas. Each chart shows its latest available month.</p>
+<a href="#walmart">Grocery prices</a> &nbsp; · &nbsp; <a href="#housing-preview">Home values</a>
 <article class="tracker-card" id="walmart">
   <div class="tracker-copy">
-    <p class="eyebrow">Data project</p>
-    <h3>Walmart Inflation Tracker</h3>
+    <p class="eyebrow">Walmart Inflation Tracker</p><h3>Does your grocery bill match official inflation?</h3>
 
     <div
       id="walmart-result"
       class="tracker-result"
       role="group"
-      aria-label="Latest monthly change: July 2026, negative 2.64 percent"
+      aria-label="Latest monthly change"
     >
       <span class="tracker-result-label">Latest monthly change</span>
-      <strong id="walmart-latest-change">Aug 2026: +2.7%</strong>
+      <strong id="walmart-latest-change">Loading…</strong>
       <span id="walmart-latest-index" class="tracker-result-detail">
-        Walmart basket index: 98.75
+        
       </span>
     </div>
 
@@ -285,8 +315,9 @@
       rel="noopener"
       target="_blank"
     >
-      Explore Interactive Chart ↗
-    </a>
+      Explore Interactive Chart ↗</a>
+<a id="basket-csv" class="csv" download="irving-groceries.csv">Download CSV</a>
+<p id="basket-note"></p><details><summary>Source and method</summary><p>Each series starts at 100 in January 2026. The local basket follows the same groceries at one store. The U.S. Consumer Price Index covers a broader range of goods and services. Compare only months with both observations.</p></details>
   </div>
 
   <figure class="data-card tracker-static-chart">
@@ -358,18 +389,17 @@
 </article>
 <article class="tracker-card" id="housing-preview">
   <div class="tracker-copy">
-    <p class="eyebrow">Data project</p>
-    <h3>North Texas Home Values</h3>
+    <p class="eyebrow">North Texas Home Values</p><h3>Which North Texas housing market is cooling fastest?</h3>
     <div class="tracker-result" role="group" aria-label="Latest Zillow release">
       <span class="tracker-result-label">Latest Zillow release</span>
-      <strong id="hp-month">Aug 2026</strong>
-      <span class="tracker-result-detail" id="hp-detail">Dallas $305,765 · U.S. $368,697</span>
+      <strong id="hp-month">Loading…</strong>
+      <span class="tracker-result-detail" id="hp-detail"></span>
     </div>
     <p>
       Typical home values in Dallas, Plano and Frisco compared with the U.S., from the
       Zillow Home Value Index. Updated automatically each month.
     </p>
-    <a class="btn btn-primary" href="data.html">See the full data →</a>
+    <a class="btn btn-primary" href="data.html">Explore housing data →</a><a id="housing-csv" class="csv" download="home-values.csv">Download CSV</a><p id="housing-note"></p><details><summary id="housing-source">Source and method</summary><p>The Zillow Home Value Index estimates typical values for mid-tier homes. These monthly estimates are smoothed and seasonally adjusted. Annual growth compares the same month one year earlier.</p></details>
   </div>
   <figure class="data-card tracker-static-chart hp-figure">
     <div class="hp-chart-head">
@@ -405,7 +435,15 @@
     const last = k => { const s = D.series[k]; return s[s.length - 1][1]; };
     document.getElementById("hp-detail").textContent = `Dallas ${usd(last("Dallas"))} · U.S. ${usd(last("United States"))}`;
 
-    const W = Math.max(300, box.clientWidth), narrow = W < 520, H = narrow ? 240 : 300;
+    const cities=['Dallas','Plano','Frisco','United States'];
+    const byCity=cities.map(k=>new Map(D.series[k]));
+    const rows=D.series.Dallas.map(([date])=>[date,...byCity.map(m=>m.get(date))]);
+    trackerCSV('housing-csv',[['Month',...cities],...rows]);
+    const current=rows.at(-1), previous=rows.at(-2), annual=rows.at(-13);
+    const rank=cities.slice(0,3).map((name,i)=>({name,rate:current[i+1]/annual[i+1]-1})).sort((a,b)=>a.rate-b.rate);
+    document.getElementById('housing-note').textContent='Dallas: '+growthText(current[1],previous[1])+' this month and '+growthText(current[1],annual[1])+' over the past year. '+rank[0].name+' had the lowest annual growth of the three cities ('+growthText(1+rank[0].rate,1)+').';
+    document.getElementById('housing-source').textContent=D===FALLBACK?'Saved snapshot':'Zillow Research · '+D.latest_month;
+    const W = Math.max(260, box.clientWidth), narrow = W < 520, H = narrow ? 240 : 300;
     const m = { l: 44, r: narrow ? 58 : 110, t: 10, b: 24 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
     const vals = S.flatMap(s => s.slice(-n).map(p => p[1]));
     const step = 100000;
@@ -445,14 +483,15 @@
     svg.addEventListener("pointerleave", () => { hov.setAttribute("visibility", "hidden"); tip.hidden = true; });
   }
 
-  render();
   let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(render, 150); });
   // Newer figures from the monthly updater replace the built-in snapshot
   fetch("data/zhvi.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => { if (d.latest_month >= D.latest_month) { D = d; render(); } }).catch(() => {});
+    .then(d => { if (d.latest_month >= D.latest_month) { D = d; } }).catch(() => {}).finally(render);
 })();
 </script>
-
+</section>
+<article class="stock-preview"><svg viewBox="0 0 320 160" aria-hidden="true"><rect x="18" y="10" width="284" height="140" rx="14" fill="#112e40"/><g stroke="#426071"><path d="M40 48H280M40 80H280M40 112H280"/></g><path d="M40 113L70 91 96 98 130 60 165 80 198 52 236 66 276 30" stroke="#70ddc8" fill="none" stroke-width="4"/><circle cx="198" cy="52" r="24" stroke="white" stroke-width="4" fill="none"/><path d="M215 69L244 98" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>
+<div><span class="eyebrow">Datarium / StockPik</span><h3>How can AI help investors evaluate stocks?</h3><p>StockPik is Datarium’s AI tool for researching individual stocks.</p><a href="https://datariumconsulting.com/">Visit Datarium ↗</a></div></article>
 </div>
 </section>
 <section class="section section-alt" id="books">
@@ -554,6 +593,14 @@
 </div>
 </div>
 </section>
+<aside class="section-inner" style="padding:0 1.25rem 2rem" aria-label="Newsletter"><div class="subscribe-card">
+<div class="subscribe-text">
+<h3>☕ Orhan's Morning Brief</h3>
+<p>A daily 7 AM briefing featuring top news, a research radar, and a chart of the day across technology, economics, finance, and medicine.</p>
+</div>
+<a class="btn btn-primary" href="mailto:orhanerdem@gmail.com?subject=Subscribe%20to%20Orhan's%20Morning%20Brief" id="subscribe-cta">Subscribe</a>
+</div>
+</aside>
 <section class="section section-contact" id="contact">
 <div class="section-inner">
 <h2><span class="section-num">07</span> Contact</h2>
@@ -571,5 +618,18 @@
 <p>© <span id="year"></span> Orhan Erdem · Built with plain HTML · No advertising or behavioral tracking.</p>
 </footer>
 <script src="script.js?v=20261212-1"></script>
+<script>
+(function(){
+  function describe(rows){
+    const last=rows.at(-1), prior=rows.find(r=>{const a=new Date('1 '+r.label),b=new Date('1 '+last.label);return a.getMonth()===b.getMonth()&&a.getFullYear()+1===b.getFullYear()});
+    const both=rows.filter(r=>r.cpi!=null&&r.walmart!=null).at(-1);
+    document.getElementById('basket-note').textContent=(prior?'Annual change: '+growthText(last.walmart,prior.walmart)+'. ':'Annual change needs a full year of observations. ')+(both?'Through '+both.label+', the basket changed '+growthText(both.walmart,100)+' from January 2026, compared with '+growthText(both.cpi,100)+' for the U.S. CPI.':'');
+    trackerCSV('basket-csv',[['Month','Walmart index','US CPI index'],...rows.map(r=>[String(r.label).replace(/[^a-z0-9 ]/gi,''),r.walmart,r.cpi])]);
+  }
+  const renderBase=renderWalmartChart;
+  renderWalmartChart=function(rows){renderBase(rows);describe(rows)};
+  describe(WALMART_FALLBACK_DATA);
+})();
+</script>
 </body>
 </html>
