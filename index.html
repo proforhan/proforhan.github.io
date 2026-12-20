@@ -146,6 +146,7 @@
 .stock-preview svg{width:100%;max-height:180px}
 @media(max-width:760px){.showcases,.stock-preview{grid-template-columns:1fr}.mini iframe{width:333.33%;height:333.33%;transform:scale(.3)}.stock-preview svg{max-height:130px}}
 </style>
+<style>.hp-stats{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:1rem 0;font-size:.92rem}.hp-stats th,.hp-stats td{text-align:right;padding:.55rem 0;border-bottom:1px solid var(--rule)}.hp-stats th:first-child{text-align:left}.hp-stats thead{color:var(--ink-soft);font-size:.8rem}</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -389,17 +390,9 @@ function growthText(value,base){
 </article>
 <article class="tracker-card" id="housing-preview">
   <div class="tracker-copy">
-    <p class="eyebrow">North Texas Home Values</p><h3>Which North Texas housing market is cooling fastest?</h3>
-    <div class="tracker-result" role="group" aria-label="Latest Zillow release">
-      <span class="tracker-result-label">Latest Zillow release</span>
-      <strong id="hp-month">Loading…</strong>
-      <span class="tracker-result-detail" id="hp-detail"></span>
-    </div>
-    <p>
-      Typical home values in Dallas, Plano and Frisco compared with the U.S., from the
-      Zillow Home Value Index. Updated automatically each month.
-    </p>
-    <a class="btn btn-primary" href="data.html">Explore housing data →</a><a id="housing-csv" class="csv" download="home-values.csv">Download CSV</a><p id="housing-note"></p><details><summary id="housing-source">Source and method</summary><p>The Zillow Home Value Index estimates typical values for mid-tier homes. These monthly estimates are smoothed and seasonally adjusted. Annual growth compares the same month one year earlier.</p></details>
+    <h3>North Texas Home Values</h3><small id="hp-month">Loading…</small>
+<table class="hp-stats" aria-label="Typical home values and annual change"><thead><tr><th>Area</th><th>Typical value</th><th>1 year</th></tr></thead><tbody id="hp-detail"></tbody></table>
+<a class="btn btn-primary" href="data.html">Explore housing data →</a><a id="housing-csv" class="csv" download="home-values.csv">Download CSV</a>
   </div>
   <figure class="data-card tracker-static-chart hp-figure">
     <div class="hp-chart-head">
@@ -432,17 +425,16 @@ function growthText(value,base){
     if (n < 2) return;
     const [ly, lm] = D.latest_month.split("-");
     document.getElementById("hp-month").textContent = MONTHS[lm - 1].slice(0, 3) + " " + ly;
-    const last = k => { const s = D.series[k]; return s[s.length - 1][1]; };
-    document.getElementById("hp-detail").textContent = `Dallas ${usd(last("Dallas"))} · U.S. ${usd(last("United States"))}`;
 
     const cities=['Dallas','Plano','Frisco','United States'];
     const byCity=cities.map(k=>new Map(D.series[k]));
     const rows=D.series.Dallas.map(([date])=>[date,...byCity.map(m=>m.get(date))]);
     trackerCSV('housing-csv',[['Month',...cities],...rows]);
-    const current=rows.at(-1), previous=rows.at(-2), annual=rows.at(-13);
-    const rank=cities.slice(0,3).map((name,i)=>({name,rate:current[i+1]/annual[i+1]-1})).sort((a,b)=>a.rate-b.rate);
-    document.getElementById('housing-note').textContent='Dallas: '+growthText(current[1],previous[1])+' this month and '+growthText(current[1],annual[1])+' over the past year. '+rank[0].name+' had the lowest annual growth of the three cities ('+growthText(1+rank[0].rate,1)+').';
-    document.getElementById('housing-source').textContent=D===FALLBACK?'Saved snapshot':'Zillow Research · '+D.latest_month;
+    document.getElementById('hp-month').textContent+=(D===FALLBACK?' · Saved snapshot':' · Zillow');
+    document.getElementById('hp-detail').innerHTML=cities.map((city,i)=>{
+      const value=byCity[i].get(D.latest_month), prior=byCity[i].get((Number(ly)-1)+'-'+lm);
+      return '<tr><th scope="row">'+(i===3?'U.S.':city)+'</th><td>'+usd(value)+'</td><td>'+growthText(value,prior)+'</td></tr>';
+    }).join('');
     const W = Math.max(260, box.clientWidth), narrow = W < 520, H = narrow ? 240 : 300;
     const m = { l: 44, r: narrow ? 58 : 110, t: 10, b: 24 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
     const vals = S.flatMap(s => s.slice(-n).map(p => p[1]));
@@ -491,7 +483,7 @@ function growthText(value,base){
 </script>
 </section>
 <article class="stock-preview"><svg viewBox="0 0 320 160" aria-hidden="true"><rect x="18" y="10" width="284" height="140" rx="14" fill="#112e40"/><g stroke="#426071"><path d="M40 48H280M40 80H280M40 112H280"/></g><path d="M40 113L70 91 96 98 130 60 165 80 198 52 236 66 276 30" stroke="#70ddc8" fill="none" stroke-width="4"/><circle cx="198" cy="52" r="24" stroke="white" stroke-width="4" fill="none"/><path d="M215 69L244 98" stroke="white" stroke-width="7" stroke-linecap="round"/></svg>
-<div><span class="eyebrow">Datarium / StockPik</span><h3>How can AI help investors evaluate stocks?</h3><p>StockPik is Datarium’s AI tool for researching individual stocks.</p><a href="https://datariumconsulting.com/">Visit Datarium ↗</a></div></article>
+<div><span class="eyebrow">Datarium / StockPik</span><h3>How can AI help investors evaluate stocks?</h3><p>StockPik is Datarium’s AI tool for researching individual stocks.</p><a class="btn btn-primary" href="https://apps.apple.com/us/app/stockpik/id6741393745">Download on the App Store ↗</a> &nbsp; <a href="https://datariumconsulting.com/">About Datarium ↗</a></div></article>
 </div>
 </section>
 <section class="section section-alt" id="books">
