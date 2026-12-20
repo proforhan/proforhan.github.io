@@ -105,6 +105,29 @@
     .book-banner-sub { display: none; }
   }
 </style>
+<style>
+.hero h1 {margin-bottom:.25em}
+.hero-lead {font:600 clamp(1.25rem,2vw,1.6rem)/1.3 var(--serif);margin:0}
+#latest {padding:2rem 1.25rem;background:var(--bg-alt);border-bottom:1px solid var(--rule)}
+#latest h2 {font-size:1.6rem}
+.latest-links {display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.latest-links a {border-top:3px solid var(--accent);padding:.7rem 0;line-height:1.4;font-weight:600;color:var(--ink);text-decoration:none}
+.latest-links a:nth-child(2){border-color:var(--violet)}
+.latest-links a:last-child{border-color:var(--coral)}
+.latest-links small {display:block;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:.35rem;font-size:.72rem}
+.latest-links a:hover,.latest-links a:focus-visible {text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:720px){
+  .book-banner-bar,.hero-kicker {display:none}
+  #top {padding:1.6rem 1.1rem}
+  #top .hero-inner {gap:1rem}
+  #top .hero-photo {width:112px;height:112px}
+  #top h1 {font-size:clamp(1.7rem,8vw,2.5rem)}
+  #top .hero-sub {font-size:1rem;margin:.75rem 0}
+  #top .hero-actions {gap:.5rem;margin-top:1rem}
+  #top .btn {padding:.55rem .75rem}
+  .latest-links {grid-template-columns:1fr;gap:.35rem}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -141,12 +164,11 @@
 <div class="hero-text">
 <p class="hero-kicker">Economist · Data Scientist · Research Leader</p>
 <h1>Orhan Erdem, <span class="phd">Ph.D.</span></h1>
-<p class="hero-sub">
-            Clinical Associate Professor at the University of North Texas and former Director of Research at Borsa Istanbul. My research focuses on <strong>LLM evaluation</strong> and <strong>AI reliability</strong>, especially the role of persuasive information in <strong>financial decision-making</strong>.
-          </p>
+<p class="hero-lead">I study how people, markets, and machines make decisions.</p>
+<p class="hero-sub">I’m an economist and Clinical Associate Professor at the University of North Texas. I combine behavioral economics and econometrics to study <strong>financial decision-making</strong>. My research on <strong>LLM evaluation</strong> and <strong>AI reliability</strong> explores when we can trust financial advice from AI assistants.</p>
 <div class="hero-actions">
 <a class="btn btn-primary" href="#research">Explore Research</a>
-<a class="btn btn-ghost" href="#projects">View Projects</a>
+<a class="btn btn-ghost" href="#projects">Try My Interactive Projects</a>
 <a class="btn btn-ghost" href="Orhan-Erdem-CV.pdf" rel="noopener" target="_blank">Download CV ↓</a>
 </div>
 </div>
@@ -156,13 +178,24 @@
 </picture>
 </div>
 </section>
+<section id="latest" aria-labelledby="latest-heading">
+<div class="section-inner">
+<h2 id="latest-heading">What’s New</h2>
+<div class="latest-links">
+<a href="#ai-persuasion"><small>Working paper</small>Can AI be persuaded to recommend a more expensive fund? →</a>
+<a href="#books"><small>New book</small>The Socioeconomic Impact of Pandemics →</a>
+<a href="data.html"><small>Latest data</small>How are home values changing in Dallas, Plano and Frisco? →</a>
+</div>
+</div>
+</section>
 <section class="section" id="about">
 <div class="section-inner">
 <h2><span class="section-num">01</span> About</h2>
 <div class="about-grid">
 <div class="about-text">
-<p>Orhan Erdem is an economist and Clinical Associate Professor at the University of North Texas. His work combines artificial intelligence, data science, behavioral economics, and applied econometrics to turn complex evidence into practical insights.</p>
-<p>Before joining UNT, he directed the Research Department at <strong>Borsa Istanbul</strong> and held academic appointments in the United States and Turkey, including at the University of Texas at Dallas, Texas A&amp;M University-Commerce, and Rockford University.</p>
+<p>My interest in how people respond to risk has taken me from directing research at <strong>Borsa Istanbul</strong> to teaching data analytics in Texas. Along the way, I’ve studied how people weigh incentives, react to crises, and make choices under uncertainty.</p>
+<p>These days, I’m curious about what happens when we ask machines to make those choices. Can a persuasive argument sway an AI assistant? Can it recognize that one fund costs less and still recommend the more expensive one?</p>
+<p>Before joining UNT, I held academic appointments in Turkey and the United States, including at the University of Texas at Dallas, Texas A&amp;M University-Commerce, and Rockford University.</p>
 </div>
 <aside aria-label="Professional details" class="about-facts">
 <div class="fact"><span class="fact-label">Focus</span><span>Financial markets · Behavioral economics · Healthcare · AI</span></div>
