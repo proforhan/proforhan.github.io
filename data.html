@@ -99,6 +99,7 @@
 <div class="section-inner">
 <div class="area-cards" id="cards" aria-live="polite"></div>
 
+<p id="housing-note"></p>
 <div class="chart-card">
 <div class="chart-head">
 <h3 id="chart-title">Typical home value</h3>
@@ -128,7 +129,7 @@
 
 <div class="data-notes">
 <p><strong>What this measures.</strong> The Zillow Home Value Index (ZHVI) estimates the typical value of homes in the middle third of the market (33rd–67th percentile), for single-family homes and condos combined. It is smoothed and seasonally adjusted. It is not an average sale price or a listing price. Dallas, Plano and Frisco are city boundaries; “United States” is the national index.</p>
-<p><strong>Growth view.</strong> Each line is rescaled to 100 at the start of the chosen time range, so you can compare percentage growth directly.</p>
+<p><strong>Growth view.</strong> Annual changes compare the same month one year earlier. Each line is rescaled to 100 at the start of the chosen time range, so you can compare percentage growth directly.</p>
 <p><strong>Updates.</strong> Zillow publishes new figures around the middle of each month for the previous month. A scheduled job on this site downloads them and refreshes this page. <span id="updated"></span></p>
 <p>Data: <a href="https://www.zillow.com/research/data/" rel="noopener" target="_blank">Zillow Research, Zillow Home Value Index</a>. Compiled by Orhan Erdem.</p>
 </div>
@@ -190,6 +191,8 @@
 
     const back = (name, k) => { const s = byArea[name]; return n - 1 - k >= 0 ? s[n - 1 - k] : null; };
     const us = back("United States", 0);
+    const lowest=['Dallas','Plano','Frisco'].map(city=>({city,rate:pct(back(city,0),back(city,12))})).sort((a,b)=>a.rate-b.rate)[0];
+    document.getElementById('housing-note').textContent='Dallas home values changed by '+fmtP(pct(back('Dallas',0),back('Dallas',1)))+' in the latest month and '+fmtP(pct(back('Dallas',0),back('Dallas',12)))+' over the past year. '+lowest.city+' had the lowest annual growth of the three cities ('+fmtP(lowest.rate)+').';
 
     document.getElementById("cards").innerHTML = AREAS.map(a => {
       const v = back(a.name, 0), y = pct(v, back(a.name, 12));
